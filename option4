@@ -1,0 +1,90 @@
+//Вариант 1: Вставка элемента в дерево
+class SimpleBST {
+    // Узел дерева
+    static class Node {
+        int value;
+        Node left;
+        Node right;
+
+        Node(int value) {
+            this.value = value;
+            left = null;
+            right = null;
+        }
+    }
+
+    Node root;
+
+    void insert(int value) {
+        root = insertRec(root, value);
+        System.out.println("Вставлено: " + value);
+    }
+
+    Node insertRec(Node root, int value) {
+        if (root == null) {
+            return new Node(value);
+        }
+
+        if (value < root.value) {
+            root.left = insertRec(root.left, value);
+        } else if (value > root.value) {
+            root.right = insertRec(root.right, value);
+        }
+
+        return root;
+    }
+    Node findSmallest(Node root) {
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root;
+    }
+
+    void print() {
+        printRec(root, 0);
+        System.out.println();
+    }
+
+    void printRec(Node root, int level) {
+        if (root == null) {
+            return;
+        }
+
+        printRec(root.right, level + 1);
+
+        for (int i = 0; i < level; i++) {
+            System.out.print("   ");
+        }
+        System.out.println(root.value);
+
+        printRec(root.left, level + 1);
+    }
+
+    void inorder() {
+        inorderRec(root);
+        System.out.println();
+    }
+
+    void inorderRec(Node root) {
+        if (root != null) {
+            inorderRec(root.left);
+            System.out.print(root.value + " ");
+            inorderRec(root.right);
+        }
+    }
+    public static void main(String[] args) {
+        SimpleBST tree = new SimpleBST();
+
+        System.out.println("ВСТАВКА");
+        tree.insert(50);
+        tree.insert(30);
+        tree.insert(70);
+        tree.insert(20);
+        tree.insert(40);
+        tree.insert(60);
+        tree.insert(80);
+
+        System.out.println("ДЕРЕВО");
+        tree.print();
+    }
+}
